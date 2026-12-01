@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 11 10 16;
+  --ink-muted: 91 87 104;
+  --ink-dim: 139 135 160;
+  --base: 255 255 255;
+  --base-elevated: 246 245 249;
+  --base-line: 231 229 239;
+}
+
+.dark {
+  --ink: 237 236 240;
+  --ink-muted: 168 165 184;
+  --ink-dim: 122 118 140;
+  --base: 11 10 18;
+  --base-elevated: 20 19 28;
+  --base-line: 40 38 54;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Animasi ganti tema (dipakai AnimatedThemeToggler) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+
+/* Fokus keyboard tetap terlihat */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0B0A10;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.dark a:focus-visible,
+.dark button:focus-visible {
+  outline-color: #EDECF0;
+}
